@@ -2,7 +2,6 @@
 
 The security architecture for the GDD Timing System is designed using the Onion Layer Model, where each layer represents a distinct level of security. This layered approach ensures that the system is robust, resilient, and capable of mitigating risks. Below is an explanation of the layers, starting from the outermost layer.
 
-
 ## Layer 1: Network Security
 
 The outermost layer focuses on securing the network infrastructure. This includes:
@@ -10,12 +9,10 @@ The outermost layer focuses on securing the network infrastructure. This include
 - **Virtual Private Cloud (VPC):** The system operates within a dedicated AWS VPC to isolate resources from external networks.
 - **Subnets:** A public subnet is configured to allow controlled access to resources. This approach was chosen for simplicity while maintaining adequate security through other measures like security groups, application-level restrictions, and containerization. Future iterations may implement private subnets for enhanced isolation if requirements change.
 - **Internet Gateway:** An internet gateway is used to enable controlled access to the internet for public-facing resources.
-- **Route Tables:** Custom route tables ensure that traffic is routed securely within the VPC.
+- **Route Tables:** Custom route tables ensure that traffic is routed within the VPC.
 - **Security Groups:** Security groups act as virtual firewalls, controlling inbound and outbound traffic. For example:
   - HTTP access is currently allowed from any IP, with security implemented at the application level through Nginx.
-- **SSH Access:** SSH keys for EC2 access are managed securely without hardcoding sensitive information in the configuration. SSH access is limited to trusted IPs defined in `var.ssh_allowed_ips`.
-
-
+  - SSH access is limited to trusted IPs defined in `var.ssh_allowed_ips`.
 
 ## Layer 2: Compute Security
 
@@ -29,17 +26,21 @@ This layer secures the compute resources, primarily the EC2 instances:
   - Fetch secrets securely from AWS Systems Manager Parameter Store.
   - Ensure sensitive files (e.g., `.env`) are shredded after use.
 
-
-
 ## Layer 3: Application Security
 
 The application layer focuses on securing the services running within the system:
 
-- **Dockerized Services:** All services (e.g., FastAPI, Streamlit, Airflow) are containerized using Docker, ensuring isolation and consistency. Services communicate via an internal Docker network that's not directly accessible from outside.
+- **Dockerized Services:** All services (e.g., FastAPI, Streamlit, Airflow) are containerized using Docker, ensuring isolation and consistency. Security is enhanced through:
+  - Multi-stage builds for FastAPI and Streamlit containers to minimize attack surface.
+  - Dedicated non-root users (appuser) for application containers
+  - Controlled dependency management via Poetry.
+  - Internal Docker network isolation that's not directly accessible from outside.
 - **Environment Variables:** Sensitive data (e.g., database credentials, API keys) is passed securely via environment variables.
 - **Nginx Reverse Proxy:** Nginx acts as a security boundary, providing an additional layer between external traffic and the API service by enforcing access control and securing communication between services. For example:
+
   - Admin interfaces (e.g., Airflow, MinIO Console) are restricted to specific IPs using `NGINX_ALLOWED_ADMIN_IP_1` and `NGINX_ALLOWED_ADMIN_IP_2`.
-  - WebSocket connections are explicitly supported and secured.
+  - WebSocket connections are explicitly supported.
+
   ### API Security
 
   The FastAPI application implements several security measures:
@@ -54,7 +55,6 @@ The application layer focuses on securing the services running within the system
   - **Service Isolation:** The API service runs in its own Docker container, isolated from other components to minimize the impact of potential vulnerabilities.
   - **Controlled Data Access:** API endpoints access data from the object storage (S3/MinIO) using carefully scoped permissions.
 
-
 ## Layer 4: Data Security
 
 The innermost layer focuses on securing data storage and access:
@@ -62,9 +62,13 @@ The innermost layer focuses on securing data storage and access:
 - **AWS S3 Buckets:** Data is stored in S3 buckets with strict access controls in production:
   - Public access is blocked using `aws_s3_bucket_public_access_block`.
   - Buckets are tagged for traceability and auditing.
-- **MinIO:** MinIO is used as an object storage solution primarily for local development, with access credentials secured and managed through environment variables. The infrastructure includes commented provisions for MinIO in production if needed as an alternative.
+  - Access is governed by IAM policies adhering to the principle of least privilege.
+- **MinIO:** MinIO is used as an object storage solution primarily for local development:
+  - Access credentials are secured and managed through environment variables.
+  - While MinIO runs as a root user in the local development environment, a deviation from the principle of least privilege, this is an accepted trade-off for development simplicity.
+  - The MinIO container is isolated within the internal Docker network and accessible only through the NGINX reverse proxy with IP restrictions for admin interfaces.
+  - For production deployments, S3 with proper IAM policies is preferred over MinIO for better security alignment with the principle of least privilege.
 - **Database Security:** PostgreSQL is configured with username/password authentication, with credentials managed through environment variables. Data persistence is handled through Docker volumes, with network isolation provided by the container networking configuration. The PostgreSQL instance is used primarily for storing Airflow metadata only, not application data, which minimizes the risk profile of the database.
-
 
 ## Additional Security Measures
 

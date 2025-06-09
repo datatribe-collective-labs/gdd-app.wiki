@@ -17,64 +17,6 @@ The API endpoints are grouped into the following categories:
 
 ## Endpoints
 
-### Diagnostic Endpoints (`/`)
-
-As for now these endpoints are primarily for checking the API's status, and simulation of testing error responses.
-
-#### Root Endpoint
-
-*   **GET `/`**
-    *   **Description:** Basic health check endpoint.
-    *   **Responses:**
-        *   `200 OK`:
-            ```json
-            {"message": "Data API Root OK."}
-            ```
-
-#### Error Simulation Endpoints
-
-These endpoints simulate various HTTP error responses for testing purposes. They are available directly under `/` and also prefixed with `/gdd/` and `/weather/`.
-
-*   **GET `/unauthorized/`, `/gdd/unauthorized/`, `/weather/unauthorized/`**
-    *   **Description:** Simulates a `401 Unauthorized` response.
-    *   **Responses:**
-        *   `401 Unauthorized`:
-            ```json
-            {"detail": "You must log in."}
-            ```
-
-*   **GET `/forbidden/`, `/gdd/forbidden/`, `/weather/forbidden/`**
-    *   **Description:** Simulates a `403 Forbidden` response.
-    *   **Responses:**
-        *   `403 Forbidden`:
-            ```json
-            {"detail": "Access denied."}
-            ```
-
-*   **GET `/bad_request/`, `/gdd/bad_request/`, `/weather/bad_request/`**
-    *   **Description:** Simulates a `400 Bad Request` response.
-    *   **Responses:**
-        *   `400 Bad Request`:
-            ```json
-            {"detail": "Bad format."}
-            ```
-
-*   **GET `/unprocessable/`, `/gdd/unprocessable/`, `/weather/unprocessable/`**
-    *   **Description:** Simulates a `422 Unprocessable Entity` response.
-    *   **Responses:**
-        *   `422 Unprocessable Entity`:
-            ```json
-            {"detail": "Invalid data."}
-            ```
-
-*   **GET `/server_error/`, `/gdd/server_error/`, `/weather/server_error/`**
-    *   **Description:** Simulates a `500 Internal Server Error` response.
-    *   **Responses:**
-        *   `500 Internal Server Error`:
-            ```json
-            {"detail": "Server broke down."}
-            ```
-
 ### Weather Endpoints (`/weather`)
 
 Endpoints for retrieving weather data.
@@ -188,4 +130,64 @@ curl -X GET "http://localhost:8000/gdd/?location_id=Belagavi&crop_id=maize&date=
     "daily_gdd": 10.95
   }
 ```
+
+### Diagnostic Endpoints (`/`)
+
+As for now these endpoints are primarily for checking the API's status, and simulation of testing error responses.
+
+#### Root Endpoint
+
+*   **GET `/`**
+    *   **Description:** Basic health check endpoint.
+    *   **Responses:**
+        *   `200 OK`:
+            ```json
+            {"message": "Data API Root OK."}
+            ```
+
+#### Error Simulation Endpoints
+
+These endpoints simulate various HTTP error responses for testing purposes. They are available directly under `/` and also prefixed with `/gdd/` and `/weather/`.
+
+*   **GET `/unauthorized/`, `/gdd/unauthorized/`, `/weather/unauthorized/`**
+    *   **Description:** Simulates a `401 Unauthorized` response.
+    *   **Responses:**
+        *   `401 Unauthorized`:
+            ```json
+            {"detail": "You must log in."}
+            ```
+
+*   **GET `/forbidden/`, `/gdd/forbidden/`, `/weather/forbidden/`**
+    *   **Description:** Simulates a `403 Forbidden` response.
+    *   **Responses:**
+        *   `403 Forbidden`:
+            ```json
+            {"detail": "Access denied."}
+            ```
+
+*   **GET `/bad_request/`, `/gdd/bad_request/`, `/weather/bad_request/`**
+    *   **Description:** Simulates a `400 Bad Request` response.
+    *   **Responses:**
+        *   `400 Bad Request`:
+            ```json
+            {"detail": "Bad format."}
+            ```
+
+*   **GET `/unprocessable/`, `/gdd/unprocessable/`, `/weather/unprocessable/`**
+    *   **Description:** Simulates a `422 Unprocessable Entity` response.
+    *   **Responses:**
+        *   `422 Unprocessable Entity`:
+            ```json
+            {"detail": "Invalid data."}
+            ```
+
+*   **GET `/server_error/`, `/gdd/server_error/`, `/weather/server_error/`**
+    *   **Description:** Simulates a `500 Internal Server Error` response.
+    *   **Responses:**
+        *   `500 Internal Server Error`:
+            ```json
+            {"detail": "Server broke down."}
+            ```
+
+
 

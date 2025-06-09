@@ -21,6 +21,7 @@ This document outlines how the GDD App adheres to the [Terms of Service for the 
 **Compliance:**
 - **Request Frequency Management:** The GDD App does not trigger API requests directly from user interactions. Instead, data fetching is managed by scheduled Apache Airflow DAGs (as detailed in the System Architecture).
   - This batch-oriented approach ensures that requests to the Yr.no API are made periodically one a day, rather than in response to individual user actions, inherently controlling the polling frequency to well within acceptable limits.
+  - **Manual Requests During Application Development:** Manual triggering of DAGs is possible, and this practice might occasionally violate frequency policy during application development. 
 - **Data Storage:** Raw weather data fetched from Yr.no is stored in an S3-compatible object store (MinIO locally, AWS S3 in production) in a "bronze" layer. This data is then used for internal processing (GDD calculation).
 - **Caching Headers:** While the `data_fetcher/fetcher.py` does not currently implement client-side HTTP caching mechanisms (like `ETag` or `If-Modified-Since`), the nature of the "Locationforecast" API (providing changing forecast data) means that periodic refetching is necessary. The primary control for request volume is the Airflow DAG scheduling.
 
