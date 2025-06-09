@@ -35,8 +35,8 @@ This document outlines the system architecture for the GDD application.
             └──────────────┘
                    ▼
             ┌──────────────┐
-            │   DuckDB     │
-            │ Schema:Silver│
+            │   S3 Bucket  │
+            │ Layer:Silver │
             └──────────────┘
                    ▼
             ┌──────────────┐
@@ -44,8 +44,8 @@ This document outlines the system architecture for the GDD application.
             └──────────────┘
                    ▼
             ┌──────────────┐
-            │   DuckDB     │
-            │ Schema:Gold  │
+            │   S3 Bucket  │
+            │ Layer:Gold   │
             └──────────────┘
                    ▼
             ┌──────────────┐
@@ -82,8 +82,7 @@ This document outlines the system architecture for the GDD application.
   - Hides internal ports.
   - Acts as a security and routing gateway.
   - Can be upgraded to a **load balancer** if scaling is needed. NGINX hides infrastructure complexity and only exposes the necessary interfaces to the user.
-    <br><br>
-    <img src="./images/1-architechture-and-flow.png" width="500" />
+ 
 
 ## Tech Stack
 
