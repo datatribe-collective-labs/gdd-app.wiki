@@ -2,7 +2,7 @@
 
 The GDD application employs a lakehouse architecture, leveraging S3 (or MinIO for local development) as the data lake and DuckDB for efficient querying and transformation of data stored in Parquet format. The data flows through distinct layers: Bronze (raw data), Silver (cleaned, transformed data), and is then made available via an API.
 
-![Data Lakehouse](https://raw.githubusercontent.com/wiki/datatribe-collective-oy/gdd-app/images/datalakehouse1.png)
+![Data Lakehouse](https://raw.githubusercontent.com/wiki/datatribe-collective-oy/gdd-app/images/datalakehouse2.png)
 
 ## Guiding Principles for Data Modeling
 
