@@ -5,7 +5,7 @@ Welcome to the gdd-app wiki! This collection of documents provides a comprehensi
 ### Overview & Architecture
 
   - [System Architecture](./system-architecture.md) - An overview of system architecture and its components.
-  - [Data Flow and Modeling](./data-flow-and-modeling.md) - Details on how data moves through the system and its structure.
+  - [Data Architecture](./data-architecture.md) - Details on how data moves through the system and its structure.
 
 ### Development & API
 
