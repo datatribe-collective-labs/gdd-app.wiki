@@ -17,44 +17,8 @@ This document outlines the system architecture for the GDD application.
 
 ## Data Flow
 
-            ┌──────────────┐
-            │  Yr.no API   │
-            └──────────────┘
-                   ▼
-            ┌──────────────┐
-            │   ETL DAGs   │
-            └──────────────┘
-                   ▼
-            ┌──────────────┐
-            │   S3 Bucket  │
-            │ Layer:Bronze │
-            └──────────────┘
-                   ▼
-            ┌──────────────┐
-            │   ETL DAGs   │
-            └──────────────┘
-                   ▼
-            ┌──────────────┐
-            │   S3 Bucket  │
-            │ Layer:Silver │
-            └──────────────┘
-                   ▼
-            ┌──────────────┐
-            │   ETL DAGs   │
-            └──────────────┘
-                   ▼
-            ┌──────────────┐
-            │   S3 Bucket  │
-            │ Layer:Gold   │
-            └──────────────┘
-                   ▼
-            ┌──────────────┐
-            │   FastAPI    │
-            └──────────────┘
-                   ▼
-            ┌──────────────┐
-            │   Client     │
-            └──────────────┘
+![Data Lakehouse, Data Flow](https://raw.githubusercontent.com/wiki/datatribe-collective-oy/gdd-app/images/datalakehouse2.png)
+       
 
 ## API Usage (Yr.no)
 
