@@ -2,7 +2,7 @@
 
 The GDD Timing System application uses Docker containers to package and deploy its various components. This containerized approach provides consistency across development and production environments, simplifies dependency management, and enables easy deployment of the complete system.
 
-## Container Architecture
+## Microservices Architecture
 
 The application is composed of the following containers:
 
@@ -13,6 +13,55 @@ The application is composed of the following containers:
 5. **MinIO** - S3-compatible object storage service (included in the local `docker-compose` setup)
 
 Most of these containers are defined in individual Dockerfiles, and all are managed and orchestrated using Docker Compose.
+
+## Environment Variables
+
+The containers rely on environment variables for configuration, which provided through Docker Compose:
+
+- `NGINX_ALLOWED_ADMIN_IP_1`, `NGINX_ALLOWED_ADMIN_IP_2`: IP addresses allowed to access admin interfaces.
+- Database credentials (for PostgreSQL).
+- Airflow configuration.
+- Storage backend configuration (S3 or MinIO).
+
+## Internal Communication Network
+
+All services within the Docker Compose setup are connected to a custom bridge network named `gdd_internal`.
+
+**Key Features**:
+
+- **Service Discovery**: Containers can discover and communicate with each other using their service names as hostnames (e.g., `postgres`, `fastapi`, `minio`).
+- **Isolation**: This network isolates the application's containers from other Docker networks or the host machine's network, enhancing security and organization.
+- **Defined in `docker-compose.yaml`**: The network `gdd_internal_net` is explicitly defined with the `bridge` driver.
+
+## Healthchecks
+
+To ensure services start in the correct order and are operational, `docker-compose.yaml` defines healthchecks for critical services:
+
+- **PostgreSQL (`postgres`)**: Uses `pg_isready` to verify that the database server is up and ready to accept connections. Airflow services depend on this healthcheck passing before they start.
+- **MinIO (`minio`)**: Uses `mc ready local` to check if the MinIO server is operational and ready to serve requests.
+
+Services like `airflow-init`, `airflow-webserver`, and `airflow-scheduler` have `depends_on` clauses with `condition: service_healthy` for `postgres`, ensuring the database is available before Airflow attempts to connect. The `airflow-init` service also has a `condition: service_completed_successfully` dependency, ensuring database migrations and user creation are done before the main Airflow components start.
+
+## Security Considerations
+
+- Admin interfaces (Airflow, MinIO) are IP-restricted through NGINX configuration.
+- Application containers (FastAPI, Streamlit) run as non-root users with a dedicated `appuser` account.
+- The application's code and dependencies are installed from known sources using Poetry.
+- Multi-stage builds are used for FastAPI and Streamlit to reduce image size and attack surface.
+- Principle of Least Privilege: Efforts are made to ensure containers operate with only the permissions necessary for their function.
+
+## Development vs. Production
+
+In development:
+
+- All containers run on a single host.
+- Volume mounts are used for rapid development.
+
+In production:
+
+- Secrets are being managed securely through AWS Parameter Store.
+- Container resource limits should be set.
+
 
 ## Container Details
 
@@ -132,51 +181,3 @@ Most of these containers are defined in individual Dockerfiles, and all are mana
   - `MINIO_ROOT_PASSWORD`: Populated by the `${MINIO_SECRET_KEY}` environment variable; serves as the secret key for MinIO.
   - `MINIO_DEFAULT_BUCKETS`: Populated by the `${MINIO_DATA_BUCKET_NAME}` environment variable; specifies the bucket to be used for storing data.
 - **Healthcheck**: Uses `mc ready local` to verify service availability.
-
-## Environment Variables
-
-The containers rely on environment variables for configuration, which provided through Docker Compose:
-
-- `NGINX_ALLOWED_ADMIN_IP_1`, `NGINX_ALLOWED_ADMIN_IP_2`: IP addresses allowed to access admin interfaces.
-- Database credentials (for PostgreSQL).
-- Airflow configuration.
-- Storage backend configuration (S3 or MinIO).
-
-## Internal Communication Network
-
-All services within the Docker Compose setup are connected to a custom bridge network named `gdd_internal`.
-
-**Key Features**:
-
-- **Service Discovery**: Containers can discover and communicate with each other using their service names as hostnames (e.g., `postgres`, `fastapi`, `minio`).
-- **Isolation**: This network isolates the application's containers from other Docker networks or the host machine's network, enhancing security and organization.
-- **Defined in `docker-compose.yaml`**: The network `gdd_internal_net` is explicitly defined with the `bridge` driver.
-
-## Healthchecks
-
-To ensure services start in the correct order and are operational, `docker-compose.yaml` defines healthchecks for critical services:
-
-- **PostgreSQL (`postgres`)**: Uses `pg_isready` to verify that the database server is up and ready to accept connections. Airflow services depend on this healthcheck passing before they start.
-- **MinIO (`minio`)**: Uses `mc ready local` to check if the MinIO server is operational and ready to serve requests.
-
-Services like `airflow-init`, `airflow-webserver`, and `airflow-scheduler` have `depends_on` clauses with `condition: service_healthy` for `postgres`, ensuring the database is available before Airflow attempts to connect. The `airflow-init` service also has a `condition: service_completed_successfully` dependency, ensuring database migrations and user creation are done before the main Airflow components start.
-
-## Security Considerations
-
-- Admin interfaces (Airflow, MinIO) are IP-restricted through NGINX configuration.
-- Application containers (FastAPI, Streamlit) run as non-root users with a dedicated `appuser` account.
-- The application's code and dependencies are installed from known sources using Poetry.
-- Multi-stage builds are used for FastAPI and Streamlit to reduce image size and attack surface.
-- Principle of Least Privilege: Efforts are made to ensure containers operate with only the permissions necessary for their function.
-
-## Development vs. Production
-
-In development:
-
-- All containers run on a single host.
-- Volume mounts are used for rapid development.
-
-In production:
-
-- Secrets are being managed securely through AWS Parameter Store.
-- Container resource limits should be set.
