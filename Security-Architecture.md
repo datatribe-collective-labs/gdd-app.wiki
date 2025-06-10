@@ -1,6 +1,6 @@
 ## Overview
 
-The security architecture for the GDD Timing System is designed using the Layered Security Model, where each layer represents a distinct level of security. This layered approach ensures that the system is robust, resilient, and capable of mitigating risks. Below is an explanation of the layers, starting from the outermost layer.
+The security architecture for GDD App is designed using the Layered Security Model, where each layer represents a distinct level of security. This layered approach ensures that the system is robust, resilient, and capable of mitigating risks. Below is an explanation of the layers, starting from the outermost layer.
 
 ## Layer 1: Network Security
 
