@@ -32,7 +32,7 @@ The application layer focuses on securing the services running within the system
 
 - **Dockerized Services:** All services (e.g., FastAPI, Streamlit, Airflow) are containerized using Docker, ensuring isolation and consistency. Security is enhanced through:
   - Multi-stage builds for FastAPI and Streamlit containers to minimize attack surface.
-  - Dedicated non-root users (appuser) for application containers
+  - Dedicated non-root users (appuser) for selected application containers where appropriate.
   - Controlled dependency management via Poetry.
   - Internal Docker network isolation that's not directly accessible from outside.
 - **Environment Variables:** Sensitive data (e.g., database credentials, API keys) is passed securely via environment variables.
