@@ -45,7 +45,7 @@ The project leverages several AWS services to host and manage the application. T
 - **Details:**
   - **Ingress Rules:** Allows inbound traffic on:
     - Port 80 (HTTP) from anywhere (`0.0.0.0/0`).
-    - Port 22 (SSH) from specified IP addresses (defined by the `ssh_allowed_ips` variable in your Terraform configuration).
+    - Port 22 (SSH) from specified IP addresses (defined by the `ssh_allowed_ips` variable in the Terraform configuration).
   - **Egress Rules:** Allows all outbound traffic.
 
 ## Security Considerations
@@ -67,4 +67,4 @@ The project leverages several AWS services to host and manage the application. T
   - **Terraform Scope:** The Terraform configuration focuses on provisioning the core infrastructure (VPC, EC2, S3, etc.) and does not manage IAM users, roles, or policies directly, separating infrastructure concerns from identity and access management.
 - **SSH Key Management:** The SSH key pair used for accessing the EC2 instance is managed separately, ensuring secure access to the instance without hardcoding sensitive information in the Terraform configuration.
 
-As detailed in [docs/system-architecture.md](../docs/system-architecture.md), NGINX, running on the EC2 instance, manages external access to the different application services.
+As detailed in [docs/system-architecture.md](./System-Architecture), NGINX, running on the EC2 instance, manages external access to the different application services.
