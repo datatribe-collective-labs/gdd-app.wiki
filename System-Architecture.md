@@ -1,6 +1,6 @@
 ## Overview
 
-This document outlines the system architecture for the GDD application.
+This document outlines the system architecture for GDD App.
 
 
 | Component | Role                                                            |
