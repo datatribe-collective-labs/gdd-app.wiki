@@ -45,7 +45,7 @@ The application layer focuses on securing the services running within the system
 
   The FastAPI application implements several security measures:
 
-  - **Input Validation:** API endpoints validate input data using FastAPI's Query parameters with type checking and validation rules to prevent injection attacks and ensure data integrity.
+  - **Input Validation:** API endpoints use FastAPI's Query parameters for basic type checking, with additional validation for date formats.
   - **Error Handling:** Comprehensive error handling with appropriate HTTP status codes (400, 404, 500) ensures proper client feedback without exposing internal system details.
   - **Logging:**  The API implements basic logging with the Python logging module to capture:
     - Critical error conditions
