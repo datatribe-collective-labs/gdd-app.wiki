@@ -67,4 +67,4 @@ The project leverages several AWS services to host and manage the application. T
   - **Terraform Scope:** The Terraform configuration focuses on provisioning the core infrastructure (VPC, EC2, S3, etc.) and does not manage IAM users, roles, or policies directly, separating infrastructure concerns from identity and access management.
 - **SSH Key Management:** The SSH key pair used for accessing the EC2 instance is managed separately, ensuring secure access to the instance without hardcoding sensitive information in the Terraform configuration.
 
-As detailed in [docs/system-architecture.md](./System-Architecture), NGINX, running on the EC2 instance, manages external access to the different application services.
+As detailed in [system-architecture.md](./System-Architecture), NGINX, running on the EC2 instance, manages external access to the different application services.
