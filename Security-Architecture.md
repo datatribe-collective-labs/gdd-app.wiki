@@ -47,11 +47,11 @@ The application layer focuses on securing the services running within the system
 
   - **Input Validation:** API endpoints validate input data using FastAPI's Query parameters with type checking and validation rules to prevent injection attacks and ensure data integrity.
   - **Error Handling:** Comprehensive error handling with appropriate HTTP status codes (400, 404, 500) ensures proper client feedback without exposing internal system details.
-  - **Structured Logging:** API operations and errors are logged with contextual information for diagnostic and audit purposes, capturing:
-    - Error conditions with full stack traces.
-    - Request processing information.
-    - S3/MinIO connection issues.
-    - Data processing errors.
+  - **Logging:**  The API implements basic logging with the Python logging module to capture:
+    - Critical error conditions
+    - Service startup information
+    - S3/MinIO connection issues
+    - Exception messages from data processing
   - **Service Isolation:** The API service runs in its own Docker container, isolated from other components to minimize the impact of potential vulnerabilities.
   - **Controlled Data Access:** API endpoints access data from the object storage (S3/MinIO) using carefully scoped permissions.
 
