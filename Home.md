@@ -1,4 +1,4 @@
-Welcome to the gdd-app wiki! This collection of documents provides a comprehensive overview of the system architecture, development practices, and operational details.
+Welcome to the GDD App wiki! This collection of documents provides a comprehensive overview of the system architecture, development practices, and operational details.
 
 ## Table of Contents
 
