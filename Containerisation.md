@@ -1,6 +1,6 @@
 ## Overview
 
-The GDD Timing System application uses Docker containers to package and deploy its various components. This containerized approach provides consistency across development and production environments, simplifies dependency management, and enables easy deployment of the complete system.
+GDD App uses Docker containers to package and deploy its various components. This containerized approach provides consistency across development and production environments, simplifies dependency management, and enables easy deployment of the complete system.
 
 ## Microservices Architecture
 
