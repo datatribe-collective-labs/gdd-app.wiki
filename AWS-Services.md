@@ -1,6 +1,6 @@
 ## Overview
 
-This document outlines the AWS services used by the GDD Timing System application. The infrastructure follows a secure-by-default approach with isolated networking, least-privilege access controls, and comprehensive logging. All infrastructure is defined as code using Terraform to ensure consistency and reproducibility.
+This document outlines the AWS services used by the GDD App. The infrastructure follows a secure-by-default approach with isolated networking, least-privilege access controls, and comprehensive logging. All infrastructure is defined as code using Terraform to ensure consistency and reproducibility.
 
 The project leverages several AWS services to host and manage the application. These services are mostly provisioned and managed using Terraform, as defined in the [terraform/main.tf](../terraform/main.tf) file.
 
