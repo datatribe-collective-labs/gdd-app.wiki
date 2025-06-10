@@ -1,6 +1,6 @@
 ## Overview
 
-This document outlines the testing strategy for the GDD Timing System application, covering unit tests, integration tests, and CI/CD workflows.
+This document outlines the testing strategy for GDD App, covering unit tests, integration tests, and CI/CD workflows.
 
 ## Testing Philosophy
 
