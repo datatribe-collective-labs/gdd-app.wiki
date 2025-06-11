@@ -52,7 +52,6 @@ The application layer focuses on securing the services running within the system
     - Service startup information
     - S3/MinIO connection issues
     - Exception messages from data processing
-  - **Service Isolation:** The API service runs in its own Docker container, isolated from other components to minimize the impact of potential vulnerabilities.
   - **Controlled Data Access:** API endpoints access data from the object storage (S3/MinIO) using carefully scoped permissions.
 
 ## Layer 4: Data Security
