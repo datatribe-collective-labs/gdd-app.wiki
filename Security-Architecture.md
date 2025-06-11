@@ -20,10 +20,10 @@ This layer secures the compute resources, primarily the EC2 instances:
 
 - **IAM Instance Profiles:** EC2 instances are assigned IAM roles with minimal permissions required for their operation.
 - **Key Pair Authentication:** SSH access to instances is secured using key pairs. Only the public key is referenced in Terraform configurations, while the private key is managed securely outside of the infrastructure code.
-- **User Data Scripts:** EC2 instances are bootstrapped using secure scripts (`ec2-setup.tpl`) that:
+- **User Data Scripts:** EC2 instances are bootstrapped using scripts (`ec2-setup.tpl`) that:
   - Install necessary packages.
   - Configure Docker and Docker Compose.
-  - Fetch secrets securely from AWS Systems Manager Parameter Store.
+  - Fetch secrets from AWS Systems Manager Parameter Store.
   - Ensure sensitive files (e.g., `.env`) are shredded after use.
 
 ## Layer 3: Application Security
